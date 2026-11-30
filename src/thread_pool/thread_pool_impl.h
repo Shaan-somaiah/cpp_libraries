@@ -2,7 +2,6 @@
 #define CPP_LIBRARIES_THREAD_POOL_IMPL_H
 
 #include "cppLibraries/thread_pool/thread_pool.h"
-#include "work.h"
 #include "queue.h"
 
 #include <cstddef>

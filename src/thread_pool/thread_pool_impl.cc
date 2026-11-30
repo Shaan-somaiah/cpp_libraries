@@ -1,7 +1,6 @@
 #include "thread_pool_impl.h"
 #include "cppLibraries/thread_pool/thread_pool.h"
 #include "queue.h"
-#include "work.h"
 
 #include <cstddef>
 #include <functional>
@@ -15,20 +14,18 @@ namespace cppLibraries {
     }
 
     void ThreadPool::Impl::Add(std::function<void()> callable) {
-        
-        Work work{callable,1,1};
 
-        m_queue.Push(work);
+        m_queue.Push(callable);
     }
 
     void ThreadPool::Impl::TestExec() {
 
-        auto work = m_queue.Pop();
+        auto task = m_queue.Pop();
 
-        if (work) {
-            Work poped_work = work.value();
+        if (task) {
+            auto poped_task = task.value();
 
-            poped_work.Execute();
+            poped_task();
         }
 
     }
