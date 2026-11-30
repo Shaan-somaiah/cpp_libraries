@@ -3,8 +3,8 @@ include(FetchContent)
 ## build options
 option(USE_SYSTEM_PACKAGES "Use system packages instead of fetching dependencies" ON)
 
-option(USE_GLOG "Use glog for logging" ON)
-option(USE_GFLAGS "Use gflags for command-line flag parsing" ON)
+option(USE_GLOG "Use glog for logging" OFF)
+option(USE_GFLAGS "Use gflags for command-line flag parsing" OFF)
 
 ## Check if required packages are already installed, if not complile from source
 
