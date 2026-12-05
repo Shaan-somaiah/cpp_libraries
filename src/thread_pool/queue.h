@@ -15,6 +15,8 @@ namespace cppLibraries {
             void Push(std::function<void()> task);
             std::optional<std::function<void()>> Pop();
 
+            size_t GetLength();
+
         private:
             dataStructure::DoubleLinkedList<std::function<void()>> m_queue;
     };

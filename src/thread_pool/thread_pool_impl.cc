@@ -18,6 +18,18 @@ namespace cppLibraries {
         m_queue.Push(callable);
     }
 
+    void ThreadPool::Impl::WorkerLoop() {
+
+        while(m_queue.GetLength() != 0) {
+            auto task = m_queue.Pop();
+
+            if (task) {
+                auto poped_task = task.value();
+                poped_task();
+            } 
+        }
+    }
+
     void ThreadPool::Impl::TestExec() {
 
         auto task = m_queue.Pop();

@@ -22,6 +22,8 @@ namespace cppLibraries {
 
             void Add(std::function<void()> callable);
 
+            void WorkerLoop();
+
             void TestExec();
     };
 

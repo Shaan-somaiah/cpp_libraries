@@ -10,4 +10,8 @@ namespace cppLibraries {
         return m_queue.PopFront();
     }
 
+    size_t Queue::GetLength() {
+        return m_queue.GetLength();
+    }
+
 } // namespace cppLibraries

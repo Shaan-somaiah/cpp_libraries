@@ -23,5 +23,9 @@ namespace cppLibraries {
     void ThreadPool::TestExec() {
         m_impl->TestExec();
     }
+
+    void ThreadPool::TestDoWork() {
+        m_impl->WorkerLoop();
+    }
     
 } // namespace cppLibraries

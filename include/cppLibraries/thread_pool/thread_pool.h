@@ -42,6 +42,7 @@ namespace cppLibraries {
 
             // testing only
             void TestExec();
+            void TestDoWork();
     }; 
 
 } // namespace cppLibraries

@@ -64,11 +64,6 @@ int main () {
     tp.Add(class_cb,tc);
 
 
-    tp.TestExec();
-    tp.TestExec();
-    tp.TestExec();
-    tp.TestExec();
-    tp.TestExec();
-    tp.TestExec();
+    tp.TestDoWork();
 
 }
