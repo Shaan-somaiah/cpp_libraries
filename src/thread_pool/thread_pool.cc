@@ -19,13 +19,5 @@ namespace cppLibraries {
     void ThreadPool::AddImpl(std::function<void()> cb) {
         m_impl->Add(cb);
     }
-
-    void ThreadPool::TestExec() {
-        m_impl->TestExec();
-    }
-
-    void ThreadPool::TestDoWork() {
-        m_impl->WorkerLoop();
-    }
     
 } // namespace cppLibraries

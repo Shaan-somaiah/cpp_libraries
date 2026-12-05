@@ -64,6 +64,6 @@ int main () {
     tp.Add(class_cb,tc);
 
 
-    tp.TestDoWork();
+    // tp.TestDoWork();
 
 }

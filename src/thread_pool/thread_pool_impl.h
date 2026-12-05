@@ -3,7 +3,8 @@
 
 #include "cppLibraries/thread_pool/thread_pool.h"
 #include "queue.h"
-
+#include <vector>
+#include <thread>
 #include <cstddef>
 #include <functional>
 
@@ -13,18 +14,21 @@ namespace cppLibraries {
 
         private:
             size_t m_worker_count = 0;
-
+            
             Queue m_queue;
+        
+            // queue is not guarded by mutex for now
+            // Todo: Guard concurrect access to queue
+            std::vector<std::thread> m_workers;
 
 
         public:
-            Impl(size_t worker_count); 
+            Impl(size_t worker_count);
+            ~Impl();
 
             void Add(std::function<void()> callable);
 
             void WorkerLoop();
-
-            void TestExec();
     };
 
 } // namespace cppLibraries

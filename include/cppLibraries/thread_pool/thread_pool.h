@@ -39,10 +39,6 @@ namespace cppLibraries {
 
                 AddImpl(callable_);
             }
-
-            // testing only
-            void TestExec();
-            void TestDoWork();
     }; 
 
 } // namespace cppLibraries
