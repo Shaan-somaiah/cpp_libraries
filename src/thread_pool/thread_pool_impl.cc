@@ -30,19 +30,35 @@ namespace cppLibraries {
 
     void ThreadPool::Impl::Add(std::function<void()> callable) {
 
-        m_queue.Push(callable);
+        {
+            std::lock_guard<std::mutex> m_lg(m_queue_mutex);
+            m_queue.Push(callable);
+        } // scoped mutex released here
+
+        m_cv.notify_one();
     }
 
-    // Todo: this will never return and block destructor of ThreadPool::Impl at join()
-    // For testing only, will look into conditional variables 
+
     void ThreadPool::Impl::WorkerLoop() {
 
         while(true) {
-            auto task = m_queue.Pop();
 
-            if (task) {
-                auto poped_task = task.value();
-                poped_task();
+            std::optional<std::function<void()>> task;
+            { 
+                // unique_lock because lock_guard does not have manual unlock() which cv.wait(() needs
+                std::unique_lock<std::mutex> m_lock(m_queue_mutex);
+
+                // sleep until cv.notify and queue is non empty 
+                m_cv.wait(m_lock, [this]() {
+                    return !m_queue.IsEmpty();
+                });
+
+                task = m_queue.Pop();
+
+            } // scoped lock released here
+
+            if (task && task.has_value()) {
+                task.value()();
             } 
         }
     }

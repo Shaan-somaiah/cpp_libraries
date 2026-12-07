@@ -6,6 +6,8 @@
 #include <vector>
 #include <thread>
 #include <cstddef>
+#include <mutex>
+#include <condition_variable>
 #include <functional>
 
 namespace cppLibraries {
@@ -15,10 +17,12 @@ namespace cppLibraries {
         private:
             size_t m_worker_count = 0;
             
+            // Queue is not thread safe
             Queue m_queue;
-        
-            // queue is not guarded by mutex for now
-            // Todo: Guard concurrect access to queue
+            std::mutex m_queue_mutex;
+            
+            std::condition_variable m_cv;
+
             std::vector<std::thread> m_workers;
 
 
