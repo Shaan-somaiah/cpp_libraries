@@ -3,7 +3,6 @@
 
 #include <optional>
 #include <functional>
-#include <mutex>
 #include <cppLibraries/data_structures/double_linked_list.h>
 
 namespace cppLibraries {
@@ -17,11 +16,11 @@ namespace cppLibraries {
             std::optional<std::function<void()>> Pop();
 
             size_t GetLength();
+            bool IsEmpty();
 
         private:
             // My DoubleLinkedList is not thread safe, use mutex's where required
             dataStructure::DoubleLinkedList<std::function<void()>> m_queue;
-            std::mutex m_queue_mutex;
     };
 
 } // namespace cppLibraries
