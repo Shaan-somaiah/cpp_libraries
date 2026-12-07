@@ -53,7 +53,7 @@ int main () {
         return new_test;
     };
     
-    cppLibraries::ThreadPool tp{1}; 
+    cppLibraries::ThreadPool tp{5}; 
 
     TestClass tc{5,6};
 
