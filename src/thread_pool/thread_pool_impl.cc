@@ -21,6 +21,15 @@ namespace cppLibraries {
     }
 
     ThreadPool::Impl::~Impl() {
+
+        {
+            std::lock_guard<std::mutex> m_lg(m_queue_mutex);
+            m_is_stopping = true;
+        } // scoped lock released here
+
+        // notify all workers to wake up , otherwise destructor will be blocked on each sleeping thread
+        m_cv.notify_all();
+
         for (auto& worker: m_workers) {
             if(worker.joinable()) {
                 worker.join();
@@ -32,8 +41,14 @@ namespace cppLibraries {
 
         {
             std::lock_guard<std::mutex> m_lg(m_queue_mutex);
+
+            // How to notify the caller that their Add has failed and the threadpool is shutting down?
+            if(m_is_stopping) {
+                return;
+            }
+
             m_queue.Push(callable);
-        } // scoped mutex released here
+        } // scoped lock released here
 
         m_cv.notify_one();
     }
@@ -48,10 +63,15 @@ namespace cppLibraries {
                 // unique_lock because lock_guard does not have manual unlock() which cv.wait(() needs
                 std::unique_lock<std::mutex> m_lock(m_queue_mutex);
 
-                // sleep until cv.notify and queue is non empty 
+                // work only if queue is non empty or if threadpool is shutting down
                 m_cv.wait(m_lock, [this]() {
-                    return !m_queue.IsEmpty();
+                    return m_is_stopping || !m_queue.IsEmpty();
                 });
+
+                // exit condition for worker thread to join back to main thread
+                if (m_is_stopping && m_queue.IsEmpty()) {
+                    return;
+                }
 
                 task = m_queue.Pop();
 

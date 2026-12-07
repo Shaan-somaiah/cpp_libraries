@@ -17,6 +17,8 @@ namespace cppLibraries {
         private:
             size_t m_worker_count = 0;
             
+            bool m_is_stopping = false;
+
             // Queue is not thread safe
             Queue m_queue;
             std::mutex m_queue_mutex;
